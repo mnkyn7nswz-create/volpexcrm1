@@ -211,23 +211,6 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:12px}
       flex-direction: column;
     }
 
-
-/* ===== UI polish (v2) ===== */
-:root{
-  --shadow: 0 18px 40px rgba(15,23,42,.10);
-  --card2: #ffffff;
-}
-.card{ box-shadow: var(--shadow); }
-.btn, button{ transition: transform .05s ease, box-shadow .15s ease, background .15s ease; }
-.btn:hover, button:hover{ box-shadow: 0 10px 22px rgba(15,23,42,.10); }
-.btn:active, button:active{ transform: translateY(1px); }
-.table{ box-shadow: inset 0 1px 0 rgba(15,23,42,.03); }
-input,select{ outline:none; }
-input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-color: rgba(249,115,22,.55); }
-.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:750;background:#fff}
-.badge.orange{border-color:rgba(249,115,22,.35);background:rgba(249,115,22,.10);color:#9a3412}
-.badge.blue{border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.10);color:#1e3a8a}
-
 </style>
 </head>
 
@@ -261,10 +244,6 @@ input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-col
     <button data-sec="sec-device" onclick="openSec('sec-device', this)"><span class="ico">📱</span>Vendita device</button>
     <button data-sec="sec-riparazioni" onclick="openSec('sec-riparazioni', this)"><span class="ico">🛠️</span>Riparazioni</button>
     <button data-sec="sec-report" onclick="openSec('sec-report', this)"><span class="ico">📊</span>Report & Scadenze</button>
-
-    <button data-sec="sec-ricerca" onclick="openSec('sec-ricerca', this)"><span class="ico">🔎</span>Ricerca</button>
-    <button data-sec="sec-export" onclick="openSec('sec-export', this)"><span class="ico">⬇️</span>Export CSV</button>
-
     
     <button data-sec="sec-clienti" onclick="openSec('sec-clienti', this)"><span class="ico">👥</span>Clienti</button>
     <button data-sec="sec-news" onclick="openSec('sec-news', this)"><span class="ico">📰</span>News TELCO</button>
@@ -280,7 +259,12 @@ input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-col
   <div>
     <!-- DASHBOARD -->
     <section id="sec-dashboard" class="active">
-      <div class="card">
+      
+      <div class="card" id="diagPanel" style="display:none;border-left:5px solid #ef4444">
+        <h2><span class="dot"></span>Diagnostica collegamento</h2>
+        <div id="diagBody" style="font-size:12px;color:#6b7280;line-height:1.45"></div>
+      </div>
+<div class="card">
         <h2><span class="dot"></span>KPI</h2>
         <div class="kpi-grid">
           <div class="kpi-box"><div class="kpi" id="kpiTotClienti">–</div><div class="kpi-label">Clienti</div></div>
@@ -290,90 +274,10 @@ input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-col
         </div>
       </div>
 
-      <div class="card" style="margin:0 0 12px 0">
-          <h2><span class="dot"></span>Riepilogo ultimi 30 giorni (per reparto)</h2>
-
-          <div class="smart-box" style="grid-template-columns:repeat(4,1fr)">
-            <div class="smart"><strong id="sum30Contratti">–</strong><span>Contratti (30 gg)</span></div>
-            <div class="smart"><strong id="sum30Device">–</strong><span>Device (30 gg)</span></div>
-            <div class="smart"><strong id="sum30Rip">–</strong><span>Riparazioni (30 gg)</span></div>
-            <div class="smart"><strong id="sum30Clienti">–</strong><span>Clienti nuovi (30 gg)</span></div>
-          </div>
-
-          <div class="smart-box" style="grid-template-columns:repeat(2,1fr)">
-            <div class="card" style="margin:0">
-              <h2><span class="dot"></span>Contratti – dettaglio (30 gg)</h2>
-              <div class="table" style="max-height:320px">
-                <table>
-                  <thead><tr><th>Data</th><th>Nome</th><th>Cognome</th><th>Compagnia</th><th>Tecnologia</th><th>Tipo attivazione</th><th>Numero</th></tr></thead>
-                  <tbody id="tbl30Contratti"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="card" style="margin:0">
-              <h2><span class="dot"></span>Device – dettaglio (30 gg)</h2>
-              <div class="table" style="max-height:320px">
-                <table>
-                  <thead><tr><th>Data</th><th>Nome</th><th>Cognome</th><th>Marca</th><th>Modello</th><th>Prezzo</th></tr></thead>
-                  <tbody id="tbl30Device"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="card" style="margin:0">
-              <h2><span class="dot"></span>Riparazioni – dettaglio (30 gg)</h2>
-              <div class="table" style="max-height:320px">
-                <table>
-                  <thead><tr><th>Data</th><th>Nome</th><th>Cognome</th><th>Marca</th><th>Modello</th><th>Stato</th></tr></thead>
-                  <tbody id="tbl30Rip"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="card" style="margin:0">
-              <h2><span class="dot"></span>Clienti nuovi – dettaglio (30 gg)</h2>
-              <div class="table" style="max-height:320px">
-                <table>
-                  <thead><tr><th>Data inserimento</th><th>Nome</th><th>Cognome</th><th>Telefono</th><th>Email</th></tr></thead>
-                  <tbody id="tbl30Clienti"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
       <div class="card">
-        <h2><span class="dot"></span>Analisi mese (seleziona mese/anno)</h2>
-
-        <div class="filters">
-          <select id="dashMonth"></select>
-          <select id="dashYear"></select>
-          <button class="btn btn-primary" type="button" onclick="applyDashboardMonth()">Applica</button>
-          <span class="badge blue" id="dashMonthInfo">Mese corrente</span>
-        </div>
-
-        <div class="grid" style="margin-top:12px">
-          <div class="card" style="margin:0">
-            <h2><span class="dot"></span>SIM per Compagnia</h2>
-            <canvas id="pieSim" height="180"></canvas>
-          </div>
-          <div class="card" style="margin:0">
-            <h2><span class="dot"></span>Fisso per Compagnia</h2>
-            <canvas id="pieFisso" height="180"></canvas>
-          </div>
-          <div class="card" style="margin:0">
-            <h2><span class="dot"></span>Device venduti (top)</h2>
-            <canvas id="pieDevice" height="180"></canvas>
-          </div>
-          <div class="card" style="margin:0">
-            <h2><span class="dot"></span>Riparazioni per Stato</h2>
-            <canvas id="pieRip" height="180"></canvas>
-          </div>
-        </div>
+        <h2><span class="dot"></span>Andamento contratti (ultimi 30 giorni)</h2>
+        <canvas id="chart30" height="110"></canvas>
       </div>
-
     </section>
 
     <!-- CONTRATTO -->
@@ -805,7 +709,58 @@ input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-col
         </div>
 
         
-        
+        <div class="card" style="margin:0 0 12px 0">
+          <h2><span class="dot"></span>Riepilogo ultimi 30 giorni (per reparto)</h2>
+
+          <div class="smart-box" style="grid-template-columns:repeat(4,1fr)">
+            <div class="smart"><strong id="sum30Contratti">–</strong><span>Contratti (30 gg)</span></div>
+            <div class="smart"><strong id="sum30Device">–</strong><span>Device (30 gg)</span></div>
+            <div class="smart"><strong id="sum30Rip">–</strong><span>Riparazioni (30 gg)</span></div>
+            <div class="smart"><strong id="sum30Clienti">–</strong><span>Clienti nuovi (30 gg)</span></div>
+          </div>
+
+          <div class="smart-box" style="grid-template-columns:repeat(2,1fr)">
+            <div class="card" style="margin:0">
+              <h2><span class="dot"></span>Contratti – dettaglio (30 gg)</h2>
+              <div class="table" style="max-height:320px">
+                <table>
+                  <thead><tr><th>Data</th><th>Nome</th><th>Cognome</th><th>Compagnia</th><th>Tecnologia</th><th>Tipo attivazione</th><th>Numero</th></tr></thead>
+                  <tbody id="tbl30Contratti"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" style="margin:0">
+              <h2><span class="dot"></span>Device – dettaglio (30 gg)</h2>
+              <div class="table" style="max-height:320px">
+                <table>
+                  <thead><tr><th>Data</th><th>Nome</th><th>Cognome</th><th>Marca</th><th>Modello</th><th>Prezzo</th></tr></thead>
+                  <tbody id="tbl30Device"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" style="margin:0">
+              <h2><span class="dot"></span>Riparazioni – dettaglio (30 gg)</h2>
+              <div class="table" style="max-height:320px">
+                <table>
+                  <thead><tr><th>Data</th><th>Nome</th><th>Cognome</th><th>Marca</th><th>Modello</th><th>Stato</th></tr></thead>
+                  <tbody id="tbl30Rip"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" style="margin:0">
+              <h2><span class="dot"></span>Clienti nuovi – dettaglio (30 gg)</h2>
+              <div class="table" style="max-height:320px">
+                <table>
+                  <thead><tr><th>Data inserimento</th><th>Nome</th><th>Cognome</th><th>Telefono</th><th>Email</th></tr></thead>
+                  <tbody id="tbl30Clienti"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="card" style="margin:0 0 12px 0">
           <h2><span class="dot"></span>Top 20 da chiamare oggi</h2>
@@ -1078,68 +1033,6 @@ input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-col
       </div>
     </section>
 
-    <!-- RICERCA -->
-    <section id="sec-ricerca">
-      <div class="card">
-        <h2><span class="dot"></span>Ricerca Contratti per Compagnia / Tecnologia</h2>
-
-        <div class="filters">
-          <select id="rsComp"><option value="">Compagnia (tutte)</option></select>
-          <select id="rsTec"><option value="">Tecnologia (tutte)</option></select>
-          <input id="rsQuery" type="text" placeholder="Testo libero (nome/cognome/numero/CF)">
-          <input id="rsFrom" type="date">
-          <input id="rsTo" type="date">
-          <button class="btn btn-primary" type="button" onclick="runRicerca()">Cerca</button>
-          <span class="badge blue" id="rsCount">0 risultati</span>
-        </div>
-
-        <div class="table" style="margin-top:12px">
-          <table>
-            <thead>
-              <tr>
-                <th>Cliente</th><th>CF</th><th>Numero</th><th>Compagnia</th><th>Tecnologia</th><th>Tipo attivazione</th><th>Data</th><th>Fine vincolo</th>
-              </tr>
-            </thead>
-            <tbody id="tblRicerca"></tbody>
-          </table>
-        </div>
-
-        <div style="margin-top:10px;color:var(--muted);font-size:12px">
-          Suggerimento: imposta i filtri e poi clicca “Cerca”. Clic su una riga → apri WhatsApp del cliente (se disponibile).
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPORT CSV -->
-    <section id="sec-export">
-      <div class="card">
-        <h2><span class="dot"></span>Export CSV</h2>
-
-        <div class="filters">
-          <select id="exDataset">
-            <option value="contratti">Contratti</option>
-            <option value="clienti">Clienti</option>
-            <option value="device">Vendite Device</option>
-            <option value="riparazioni">Riparazioni</option>
-          </select>
-
-          <input id="exFrom" type="date">
-          <input id="exTo" type="date">
-
-          <button class="btn btn-primary" type="button" onclick="exportCSV()">Esporta CSV</button>
-          <span class="badge orange" id="exInfo">Seleziona periodo (opzionale)</span>
-        </div>
-
-        <div style="margin-top:10px;color:var(--muted);font-size:12px;line-height:1.45">
-          • L’export usa le date (quando presenti) per filtrare: <b>Contratti</b> = data contratto/attivazione, <b>Device</b> = data vendita,
-          <b>Riparazioni</b> = data apertura, <b>Clienti</b> = non filtrati se manca una data inserimento.<br>
-          • Se non inserisci un periodo, esporta tutto.
-        </div>
-      </div>
-    </section>
-
-
-
 <footer>VOLPEX CRM · Report & Scadenze smart 100% automatico</footer>
   </div>
 </main>
@@ -1163,8 +1056,7 @@ input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-col
   // =========================
   //  BACKEND / ESECUZIONE (invariato)
   // =========================
- const API_BASE = "https://script.google.com/macros/s/AKfycbwwZN7PpcPVjemEF9e7iU607Z3yHZgDWj-UYbv5yfsRg4rudlcZdNAEDh4suKNj0SfX/exec";
-
+  const API_BASE = 'https://script.google.com/macros/s/AKfycbwwZN7PpcPVjemEF9e7iU607Z3yHZgDWj-UYbv5yfsRg4rudlcZdNAEDh4suKNj0SfX/exec';
 
   let clientiCache = [];
   let contrattiCache = [];
@@ -1241,19 +1133,73 @@ input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-col
   }
 
 
+  
+  function showDiag(lines) {
+    const p = document.getElementById('diagPanel');
+    const b = document.getElementById('diagBody');
+    if (!p || !b) return;
+    b.innerHTML = lines.map(s => '<div>• ' + String(s).replace(/</g,'&lt;') + '</div>').join('');
+    p.style.display = 'block';
+  }
+
   async function apiGet(action) {
-    const url = API_BASE + '?action=' + encodeURIComponent(action);
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('Errore rete GET ' + action + ' (status ' + res.status + ')');
-    let json = null;
+    const url = API_BASE + '?action=' + encodeURIComponent(action) + '&_=' + Date.now();
+    let res, text;
     try {
-      json = await res.json();
+      res = await fetch(url, { cache: 'no-store' });
     } catch (e) {
-      const t = await res.text();
-      throw new Error('Risposta non JSON da ' + action + ': ' + t.slice(0, 180));
+      showDiag([
+        'Fetch fallita (blocco rete/CORS): ' + (e.message || e),
+        'URL: ' + url,
+        'Suggerimento: apri la dashboard via http(s) (non file:///), oppure verifica il deploy Apps Script.'
+      ]);
+      throw new Error('Network/CORS error GET ' + action + ': ' + (e.message || String(e)));
     }
-    if (!json.success) throw new Error(json.error || ('Errore logico GET ' + action));
-    return json;
+
+    try {
+      text = await res.text();
+    } catch (e) {
+      showDiag(['Impossibile leggere risposta: ' + (e.message || e), 'URL: ' + url]);
+      throw new Error('Read error GET ' + action + ': ' + (e.message || String(e)));
+    }
+
+    // prova JSON
+    let json = null;
+    try { json = JSON.parse(text); } catch(e) {}
+
+    if (!res.ok) {
+      const msg = (json && (json.error || json.message)) ? (json.error || json.message) : text.slice(0, 220);
+      showDiag(['Errore HTTP ' + res.status + ' su ' + action, msg, 'URL: ' + url]);
+      throw new Error('Errore rete GET ' + action + ' (status ' + res.status + '): ' + msg);
+    }
+
+    // casi supportati:
+    // A) {success:true,data:[...]}
+    // B) {data:[...]} senza success
+    // C) array diretto [...]
+    // D) {ok:true, result:[...]}
+    if (json) {
+      if (json.success === true) return json;
+      if (json.success === false) {
+        const msg = json.error || 'Errore logico (success:false)';
+        showDiag(['Azione ' + action + ' rifiutata dal server', msg, 'URL: ' + url]);
+        throw new Error(msg);
+      }
+      if (Array.isArray(json)) return { success: true, data: json };
+      if (Array.isArray(json.data)) return { success: true, data: json.data };
+      if (Array.isArray(json.result)) return { success: true, data: json.result };
+      // JSON valido ma non nel formato atteso
+      showDiag(['Formato JSON non riconosciuto per ' + action, JSON.stringify(json).slice(0, 300), 'URL: ' + url]);
+      throw new Error('Formato JSON non riconosciuto per ' + action);
+    }
+
+    // non è JSON (probabile HTML di errore/deploy)
+    showDiag([
+      'Risposta non JSON per ' + action,
+      text.slice(0, 260),
+      'URL: ' + url
+    ]);
+    throw new Error('Risposta non JSON da ' + action + ': ' + text.slice(0, 180));
   }
 
   function normalizeDate(value) {
@@ -1367,13 +1313,17 @@ input:focus,select:focus{ box-shadow: 0 0 0 4px rgba(249,115,22,.18); border-col
     const _k3=document.getElementById('kpiTotDevice'); if(_k3) _k3.textContent = deviceCache.length;
     const _k4=document.getElementById('kpiTotRiparazioni'); if(_k4) _k4.textContent = riparazioniCache.length;
 
-    // Riepilogo ultimi 30gg (ora in Dashboard)
-    try { summarizeLast30Days(); } catch(e) {}
+    const todayNorm = normalizeDate(new Date());
+    const today = todayNorm ? new Date(todayNorm) : new Date();
+    const cutoff = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-    // Pies mese corrente / selezionato
-    try { initDashboardMonthSelectors(); } catch(e) {}
-    try { applyDashboardMonth(true); } catch(e) {}
-  });
+    const lastContratti = [];
+    contrattiCache.forEach(ct => {
+      const dStr = normalizeDate(ct.data_contratto || ct.data_attivazione);
+      if (!dStr) return;
+      const d = new Date(dStr);
+      if (!isNaN(d.getTime()) && d >= cutoff && d <= today) lastContratti.push(ct);
+    });
 
     renderChart30(lastContratti);
   }
@@ -1713,53 +1663,7 @@ tbody.appendChild(tr);
     riparazioniCache = json.data || [];
   }
 
-  async function apiGet(action) {
-  // Compatibile con Apps Script che risponde: {success:true,data:[...]}
-  const url = API_BASE + '?action=' + encodeURIComponent(action) + '&_=' + Date.now();
-  let res, text;
-
-  try {
-    res = await fetch(url, { cache: 'no-store', credentials: 'omit' });
-  } catch (e) {
-    try { showToast('Errore rete (fetch) su ' + action + ': ' + (e.message || String(e)), 'error'); } catch(_) {}
-    throw new Error('Network error GET ' + action + ': ' + (e.message || String(e)));
-  }
-
-  try {
-    text = await res.text();
-  } catch (e) {
-    try { showToast('Errore lettura risposta su ' + action, 'error'); } catch(_) {}
-    throw new Error('Read error GET ' + action + ': ' + (e.message || String(e)));
-  }
-
-  let json = null;
-  try { json = JSON.parse(text); }
-  catch (e) {
-    console.error('Non JSON per', action, text);
-    try { showToast('Risposta non JSON su ' + action + ' (probabile permessi/deploy)', 'error'); } catch(_) {}
-    throw new Error('Non JSON GET ' + action + ': ' + text.slice(0, 180));
-  }
-
-  if (Array.isArray(json)) return { success: true, data: json };
-  if (json && Array.isArray(json.data)) return json;
-  if (json && Array.isArray(json.result)) return { success: true, data: json.result };
-
-  if (json && json.success === false) {
-    const msg = json.error || ('Azione non supportata: ' + action);
-    try { showToast(msg, 'error'); } catch(_) {}
-    throw new Error(msg);
-  }
-  if (json && json.success === true && json.data === undefined) {
-    return { success: true, data: [] };
-  }
-  if (json && json.success === true) return json;
-
-  console.error('Formato JSON non riconosciuto', action, json);
-  try { showToast('Formato risposta non riconosciuto su ' + action, 'error'); } catch(_) {}
-  throw new Error('Formato non riconosciuto GET ' + action);
-}
-
-async function refreshAll() {
+  async function refreshAll() {
     try {
       showToast('Aggiornamento in corso…', '');
       await Promise.all([loadClienti(), loadContratti(), loadDevice(), loadRiparazioni()]);
@@ -1773,7 +1677,6 @@ async function refreshAll() {
       const reportActive = document.getElementById('report').classList.contains('active');
       if (reportActive) applySmartReport();
       showToast('Dati aggiornati', 'success');
-      try { fillRicercaFilters(); } catch(e) {}
     } catch (err) {
       console.error(err);
       showToast('Errore aggiornamento: ' + (err.message || String(err)), 'error');
@@ -3287,13 +3190,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================
   //  NEWS TELCO (RSS)
   // =========================
-    const TELCO_FEEDS = {
-    mwl:        { name: 'Mobile World Live',   url: 'https://www.mobileworldlive.com/full-rss' },
-    agcom:      { name: 'AGCOM – Comunicati',  url: 'https://www.agcom.it/rss?_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_durata=tutto&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_generi=11050&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_maxnum=30&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_ordinamento=1&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_rssdescription=Comunicati+stampa&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_rsstitle=Comunicati+stampa' },
-    mobilenews: { name: 'MobileNewsWeb.it',    url: 'https://www.mobilenewsweb.it/' },
-    mondomobile:{ name: 'MondoMobileWeb.it',   url: 'https://www.mondomobileweb.it/feed/' }
+  const TELCO_FEEDS = {
+    mwl: { name: 'Mobile World Live', url: 'https://www.mobileworldlive.com/feed/' },
+    agcom: { name: 'AGCOM', url: 'https://www.agcom.it/rss?_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_durata=tutto&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_generi=11050&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_maxnum=30&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_ordinamento=1&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_rssdescription=Comunicati+stampa&_rssfeed_WAR_documentsmanagerportlet_INSTANCE_F1t6ro4COYYE_rsstitle=Comunicati+stampa' }
   };
-
 
   async function fetchTextWithProxy(url) {
     // Proxy pubblico per evitare CORS
@@ -3576,637 +3476,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   
-
-
-  function openSelectedNewsSite() {
-    try {
-      const srcKey = document.getElementById('newsSource')?.value || 'mwl';
-      const feed = TELCO_FEEDS[srcKey] || TELCO_FEEDS.mwl;
-      if (!feed || !feed.url) { showToast('Fonte non disponibile', 'error'); return; }
-      window.open(feed.url, '_blank', 'noopener');
-    } catch(e) {
-      console.error(e);
-      try { showToast('Errore apertura sito: ' + (e.message || String(e)), 'error'); } catch(_) {}
-    }
-  }
-
-
-
-  // =========================
-  //  RICERCA: Compagnia / Tecnologia
-  // =========================
-  function buildClientMap() {
-    const m = {};
-    (clientiCache || []).forEach(c => {
-      const cf = String(pick(c, ['codice_fiscale','cf','codice fiscale','codicefiscale'], '')).toUpperCase();
-      if (!cf) return;
-      m[cf] = c;
-    });
-    return m;
-  }
-
-  function uniqueSorted(list) {
-    return Array.from(new Set(list.filter(x => String(x||'').trim() !== '')))
-      .map(x => String(x).trim())
-      .sort((a,b)=>a.localeCompare(b,'it'));
-  }
-
-  function fillRicercaFilters() {
-    const sComp = document.getElementById('rsComp');
-    const sTec  = document.getElementById('rsTec');
-    if (!sComp || !sTec) return;
-
-    const comps = [];
-    const tecs = [];
-    (contrattiCache || []).forEach(ct => {
-      comps.push(pick(ct, ['compagnia','operatore'], ''));
-      tecs.push(pick(ct, ['tecnologia'], ''));
-    });
-
-    const curC = sComp.value, curT = sTec.value;
-    sComp.innerHTML = '<option value="">Compagnia (tutte)</option>';
-    sTec.innerHTML  = '<option value="">Tecnologia (tutte)</option>';
-
-    uniqueSorted(comps).forEach(v => {
-      const o = document.createElement('option'); o.value = v; o.textContent = v; sComp.appendChild(o);
-    });
-    uniqueSorted(tecs).forEach(v => {
-      const o = document.createElement('option'); o.value = v; o.textContent = v; sTec.appendChild(o);
-    });
-
-    sComp.value = curC;
-    sTec.value = curT;
-  }
-
-  function inDateRange(dateVal, fromStr, toStr) {
-    const d = normalizeDate(dateVal);
-    if (!d) return false;
-    if (fromStr && d < fromStr) return false;
-    if (toStr && d > toStr) return false;
-    return true;
-  }
-
-  function runRicerca() {
-    const comp = String(document.getElementById('rsComp')?.value || '').trim();
-    const tec  = String(document.getElementById('rsTec')?.value || '').trim();
-    const q    = String(document.getElementById('rsQuery')?.value || '').toLowerCase().trim();
-    const from = String(document.getElementById('rsFrom')?.value || '').trim();
-    const to   = String(document.getElementById('rsTo')?.value || '').trim();
-
-    const tbody = document.getElementById('tblRicerca');
-    const badge = document.getElementById('rsCount');
-    if (!tbody) return;
-    tbody.innerHTML = '';
-
-    const mapCli = buildClientMap();
-
-    const rows = (contrattiCache || []).filter(ct => {
-      const c = String(pick(ct, ['compagnia','operatore'], '')).trim();
-      const t = String(pick(ct, ['tecnologia'], '')).trim();
-      if (comp && c !== comp) return false;
-      if (tec && t !== tec) return false;
-
-      const d = pick(ct, ['data_contratto','data_attivazione','data'], '');
-      if ((from || to) && !inDateRange(d, from, to)) return false;
-
-      if (q) {
-        const cf = String(pick(ct, ['codice_fiscale','cf','codice fiscale','codicefiscale'], '')).toLowerCase();
-        const num = String(pick(ct, ['numero_lavorato','numero'], '')).toLowerCase();
-        const tipo = String(pick(ct, ['tipo_attivazione','tipo attivazione','tipologia'], '')).toLowerCase();
-
-        const cli = mapCli[String(pick(ct, ['codice_fiscale','cf','codice fiscale','codicefiscale'], '')).toUpperCase()];
-        const nome = String(pick(cli, ['nome'], '')).toLowerCase();
-        const cognome = String(pick(cli, ['cognome'], '')).toLowerCase();
-
-        const hay = (nome+' '+cognome+' '+cf+' '+num+' '+tipo);
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    }).map(ct => {
-      const cf = String(pick(ct, ['codice_fiscale','cf','codice fiscale','codicefiscale'], '')).toUpperCase();
-      const cli = mapCli[cf] || {};
-      const nome = String(pick(cli, ['nome'], '')).trim();
-      const cognome = String(pick(cli, ['cognome'], '')).trim();
-      const tel = String(pick(cli, ['telefono','cellulare','tel'], '')).trim();
-
-      return {
-        ct,
-        cf,
-        cliente: (cognome + ' ' + nome).trim() || '—',
-        tel,
-        numero: pick(ct, ['numero_lavorato','numero'], '—'),
-        compagnia: pick(ct, ['compagnia','operatore'], '—'),
-        tecnologia: pick(ct, ['tecnologia'], '—'),
-        tipo: pick(ct, ['tipo_attivazione','tipo attivazione','tipologia'], '—'),
-        data: pick(ct, ['data_contratto','data_attivazione','data'], ''),
-        fine: pick(ct, ['data_fine_vincolo_offerta','fine vincolo','fine_vincolo'], '')
-      };
-    });
-
-    rows.sort((a,b)=> (normalizeDate(b.data)||'').localeCompare(normalizeDate(a.data)||''));
-
-    rows.forEach(r => {
-      const tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td>' + r.cliente + '</td>' +
-        '<td>' + (r.cf || '—') + '</td>' +
-        '<td>' + (r.numero || '—') + '</td>' +
-        '<td>' + (r.compagnia || '—') + '</td>' +
-        '<td>' + (r.tecnologia || '—') + '</td>' +
-        '<td>' + (r.tipo || '—') + '</td>' +
-        '<td>' + (formatDateDisplay(r.data) || '-') + '</td>' +
-        '<td>' + (formatDateDisplay(r.fine) || '-') + '</td>';
-
-      tr.addEventListener('click', () => {
-        if (!r.tel) { showToast('Telefono non disponibile', 'error'); return; }
-        const wa = normalizePhoneForWhatsapp(r.tel);
-        if (!wa) { showToast('Telefono non valido', 'error'); return; }
-        const msg = chooseWhatsappTemplate(r.compagnia, r.tecnologia, r.cliente);
-        window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank');
-      });
-
-      tbody.appendChild(tr);
-    });
-
-    if (badge) badge.textContent = rows.length + ' risultati';
-    showToast('Ricerca completata: ' + rows.length + ' risultati', 'success');
-  }
-
-  // =========================
-  //  EXPORT CSV
-  // =========================
-  function csvEscape(v) {
-    const s = (v === null || v === undefined) ? '' : String(v);
-    if (/[",\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
-    return s;
-  }
-
-  function objToCsv(rows) {
-    if (!rows || !rows.length) return '';
-    const headers = Object.keys(rows[0]);
-    const lines = [];
-    lines.push(headers.map(csvEscape).join(','));
-    rows.forEach(r => {
-      lines.push(headers.map(h => csvEscape(r[h])).join(','));
-    });
-    return lines.join('\n');
-  }
-
-  function filterByPeriod(rows, dateGetter, fromStr, toStr) {
-    if (!fromStr && !toStr) return rows;
-    return rows.filter(r => {
-      const d = dateGetter(r);
-      return inDateRange(d, fromStr, toStr);
-    });
-  }
-
-  function exportCSV() {
-    const ds = String(document.getElementById('exDataset')?.value || 'contratti');
-    const from = String(document.getElementById('exFrom')?.value || '').trim();
-    const to   = String(document.getElementById('exTo')?.value || '').trim();
-    const info = document.getElementById('exInfo');
-
-    let rows = [];
-    let file = 'export.csv';
-
-    const mapCli = buildClientMap();
-
-    if (ds === 'contratti') {
-      const base = (contrattiCache || []).map(ct => {
-        const cf = String(pick(ct, ['codice_fiscale','cf','codice fiscale','codicefiscale'], '')).toUpperCase();
-        const cli = mapCli[cf] || {};
-        return {
-          codice_fiscale: cf,
-          nome: pick(cli, ['nome'], ''),
-          cognome: pick(cli, ['cognome'], ''),
-          telefono: pick(cli, ['telefono','cellulare','tel'], ''),
-          data: normalizeDate(pick(ct, ['data_contratto','data_attivazione','data'], '')),
-          compagnia: pick(ct, ['compagnia','operatore'], ''),
-          tecnologia: pick(ct, ['tecnologia'], ''),
-          tipo_attivazione: pick(ct, ['tipo_attivazione','tipo attivazione','tipologia'], ''),
-          numero: pick(ct, ['numero_lavorato','numero'], ''),
-          fine_vincolo: normalizeDate(pick(ct, ['data_fine_vincolo_offerta','fine vincolo','fine_vincolo'], ''))
-        };
-      });
-      rows = filterByPeriod(base, r => r.data, from, to);
-      file = 'contratti_' + (from||'all') + '_' + (to||'all') + '.csv';
-    } else if (ds === 'clienti') {
-      const base = (clientiCache || []).map(c => ({
-        codice_fiscale: String(pick(c, ['codice_fiscale','cf','codice fiscale','codicefiscale'], '')).toUpperCase(),
-        nome: pick(c, ['nome'], ''),
-        cognome: pick(c, ['cognome'], ''),
-        telefono: pick(c, ['telefono','cellulare','tel'], ''),
-        email: pick(c, ['email','mail'], ''),
-        data_nascita: normalizeDate(pick(c, ['data_nascita','data di nascita','nascita','datanascita','birthdate'], '')),
-        note: pick(c, ['note','note_cliente','note cliente','annotazioni'], '')
-      }));
-      // se avessi una data inserimento potremmo filtrare; altrimenti esportiamo tutto
-      rows = base;
-      file = 'clienti_all.csv';
-    } else if (ds === 'device') {
-      const base = (deviceCache || []).map(dv => {
-        const cf = String(pick(dv, ['codice_fiscale','cf','codice fiscale','codicefiscale'], '')).toUpperCase();
-        const cli = mapCli[cf] || {};
-        return {
-          codice_fiscale: cf,
-          nome: pick(cli, ['nome'], ''),
-          cognome: pick(cli, ['cognome'], ''),
-          telefono: pick(cli, ['telefono','cellulare','tel'], ''),
-          data_vendita: normalizeDate(pick(dv, ['data_vendita','data'], '')),
-          modello: pick(dv, ['modello'], ''),
-          prezzo: pick(dv, ['prezzo'], '')
-        };
-      });
-      rows = filterByPeriod(base, r => r.data_vendita, from, to);
-      file = 'device_' + (from||'all') + '_' + (to||'all') + '.csv';
-    } else if (ds === 'riparazioni') {
-      const base = (riparazioniCache || []).map(rp => {
-        const cf = String(pick(rp, ['codice_fiscale','cf','codice fiscale','codicefiscale'], '')).toUpperCase();
-        const cli = mapCli[cf] || {};
-        return {
-          codice_fiscale: cf,
-          nome: pick(cli, ['nome'], ''),
-          cognome: pick(cli, ['cognome'], ''),
-          telefono: pick(cli, ['telefono','cellulare','tel'], ''),
-          data_apertura: normalizeDate(pick(rp, ['data_apertura','data'], '')),
-          modello: pick(rp, ['modello'], ''),
-          stato: pick(rp, ['stato'], ''),
-          note: pick(rp, ['note','descrizione'], '')
-        };
-      });
-      rows = filterByPeriod(base, r => r.data_apertura, from, to);
-      file = 'riparazioni_' + (from||'all') + '_' + (to||'all') + '.csv';
-    }
-
-    if (!rows.length) {
-      showToast('Nessun dato da esportare (controlla periodo e dataset)', 'error');
-      if (info) info.textContent = 'Nessun dato nel periodo';
-      return;
-    }
-
-    const csv = objToCsv(rows);
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = file;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-
-    if (info) info.textContent = 'Esportati: ' + rows.length + ' record';
-    showToast('CSV pronto: ' + rows.length + ' record', 'success');
-  }
-
-
-
-  // =========================
-  //  IMPORT: FILTRI + RENDER (FIX)
-  // =========================
-  function importPick(row, keys) {
-    const map = {};
-    Object.keys(row || {}).forEach(k => map[normKey(k)] = row[k]);
-    for (const k of keys) {
-      const v = map[normKey(k)];
-      if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim();
-    }
-    return '';
-  }
-
-  function fillImportFilters(rows) {
-    const sComp = document.getElementById('impFilterComp');
-    const sTec  = document.getElementById('impFilterTec');
-    if (!sComp || !sTec) return;
-
-    const curC = sComp.value, curT = sTec.value;
-    const comps = new Set();
-    const tecs  = new Set();
-
-    (rows || []).forEach(r => {
-      const c = importPick(r, ['Compagnia','compagnia','Operatore','operatore']);
-      const t = importPick(r, ['Tecnologia','tecnologia']);
-      if (c) comps.add(c);
-      if (t) tecs.add(t);
-    });
-
-    sComp.innerHTML = '<option value="">Compagnia (tutte)</option>';
-    sTec.innerHTML  = '<option value="">Tecnologia (tutte)</option>';
-
-    Array.from(comps).sort((a,b)=>a.localeCompare(b,'it')).forEach(v => {
-      const o=document.createElement('option'); o.value=v; o.textContent=v; sComp.appendChild(o);
-    });
-    Array.from(tecs).sort((a,b)=>a.localeCompare(b,'it')).forEach(v => {
-      const o=document.createElement('option'); o.value=v; o.textContent=v; sTec.appendChild(o);
-    });
-
-    if (curC) sComp.value = curC;
-    if (curT) sTec.value = curT;
-  }
-
-  function isImportRowValid(r) {
-    const cf = importPick(r, ['Codice fiscale','Codice Fiscale','codice fiscale','codice_fiscale','CF','cf']);
-    const nome = importPick(r, ['Nome','nome']);
-    const cognome = importPick(r, ['Cognome','cognome']);
-    // almeno CF o (nome+cognome) + telefono
-    const tel = importPick(r, ['Telefono','telefono','Cellulare','cellulare','Tel','tel']);
-    return !!(cf || ((nome || cognome) && tel));
-  }
-
-  function applyImportFilters(rows) {
-    const q = String(document.getElementById('impFilterText')?.value || '').toLowerCase().trim();
-    const comp = String(document.getElementById('impFilterComp')?.value || '').trim();
-    const tec  = String(document.getElementById('impFilterTec')?.value || '').trim();
-    const onlyValid = !!document.getElementById('impFilterValid')?.checked;
-
-    return (rows || []).filter(r => {
-      if (onlyValid && !isImportRowValid(r)) return false;
-      if (comp) {
-        const c = importPick(r, ['Compagnia','compagnia','Operatore','operatore']);
-        if (c !== comp) return false;
-      }
-      if (tec) {
-        const t = importPick(r, ['Tecnologia','tecnologia']);
-        if (t !== tec) return false;
-      }
-      if (q) {
-        const hay = [
-          importPick(r, ['Nome','nome']),
-          importPick(r, ['Cognome','cognome']),
-          importPick(r, ['Telefono','telefono','Cellulare','cellulare']),
-          importPick(r, ['Codice fiscale','Codice Fiscale','codice fiscale','codice_fiscale','CF','cf']),
-          importPick(r, ['Numero lavorato','Numero','numero','numero_lavorato']),
-          importPick(r, ['Nome offerta','Offerta','nome offerta'])
-        ].join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }
-
-  function renderImportPreview(rows) {
-    const tbody = document.getElementById('csvPreviewBody');
-    const summary = document.getElementById('importSummary');
-    const badge = document.getElementById('impFilterCount');
-    if (tbody) tbody.innerHTML = '';
-
-    (rows || []).slice(0, 400).forEach((r, i) => {
-      const tr = document.createElement('tr');
-      const nome = importPick(r, ['Nome','nome']);
-      const cognome = importPick(r, ['Cognome','cognome']);
-      const tel = importPick(r, ['Telefono','telefono','Cellulare','cellulare']);
-      const cf = importPick(r, ['Codice fiscale','Codice Fiscale','codice fiscale','codice_fiscale','CF','cf']);
-      const data = importPick(r, ['Data contratto','Data','data_contratto','data']);
-      const comp = importPick(r, ['Compagnia','compagnia','Operatore','operatore']);
-      const tec  = importPick(r, ['Tecnologia','tecnologia']);
-      const num  = importPick(r, ['Numero lavorato','Numero','numero','numero_lavorato']);
-      const off  = importPick(r, ['Nome offerta','Offerta','nome offerta']);
-
-      tr.innerHTML =
-        '<td>' + (i+1) + '</td>' +
-        '<td contenteditable="true">' + (nome || '') + '</td>' +
-        '<td contenteditable="true">' + (cognome || '') + '</td>' +
-        '<td contenteditable="true">' + (tel || '') + '</td>' +
-        '<td contenteditable="true">' + (cf || '') + '</td>' +
-        '<td contenteditable="true">' + (data || '') + '</td>' +
-        '<td contenteditable="true">' + (comp || '') + '</td>' +
-        '<td contenteditable="true">' + (tec || '') + '</td>' +
-        '<td contenteditable="true">' + (num || '') + '</td>' +
-        '<td contenteditable="true">' + (off || '') + '</td>';
-      tbody.appendChild(tr);
-    });
-
-    if (summary) summary.textContent = 'Anteprima: ' + (rows?.length || 0) + ' righe (mostro max 400)';
-    if (badge) badge.textContent = (rows?.length || 0) + ' righe';
-  }
-
-  // Override previewImport: adesso popola filtri + render con filtri attivi
-  const _oldPreviewImport = (typeof previewImport === 'function') ? previewImport : null;
-  previewImport = function() {
-    const rows = parseImportText();
-    importRows = rows;
-
-    // popola i filtri basandosi su TUTTE le righe parse
-    try { fillImportFilters(rows); } catch(e) {}
-
-    // render con filtri
-    const filtered = applyImportFilters(rows);
-    renderImportPreview(filtered);
-
-    // wiring eventi (una sola volta)
-    if (!window.__importFiltersWired) {
-      window.__importFiltersWired = true;
-      ['impFilterText','impFilterComp','impFilterTec','impFilterValid'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const evt = (id === 'impFilterText') ? 'input' : 'change';
-        el.addEventListener(evt, () => {
-          const filtered2 = applyImportFilters(importRows || []);
-          renderImportPreview(filtered2);
-        });
-      });
-    }
-  };
-
-
-
-  // =========================
-  //  DASHBOARD: PIE CHARTS (mese/anno)
-  // =========================
-  let pieSimChart=null, pieFissoChart=null, pieDeviceChart=null, pieRipChart=null;
-  let dashInitDone=false;
-
-  function initDashboardMonthSelectors() {
-    if (dashInitDone) return;
-    const mSel = document.getElementById('dashMonth');
-    const ySel = document.getElementById('dashYear');
-    if (!mSel || !ySel) return;
-
-    // mesi
-    const months = [
-      'Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno',
-      'Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'
-    ];
-    mSel.innerHTML = '';
-    months.forEach((name, i) => {
-      const o=document.createElement('option');
-      o.value = String(i+1).padStart(2,'0');
-      o.textContent = name;
-      mSel.appendChild(o);
-    });
-
-    // anni disponibili dai dati (contratti/device/riparazioni)
-    const years = new Set();
-    const pushYear = (v) => {
-      const n = normalizeDate(v);
-      if (!n) return;
-      years.add(parseInt(n.slice(0,4),10));
-    };
-    (contrattiCache||[]).forEach(ct => pushYear(ct.data_contratto || ct.data_attivazione || ct.data));
-    (deviceCache||[]).forEach(dv => pushYear(dv.data_vendita || dv.data));
-    (riparazioniCache||[]).forEach(rp => pushYear(rp.data_apertura || rp.data));
-    if (years.size === 0) {
-      const y = new Date().getFullYear();
-      years.add(y); years.add(y-1);
-    }
-    const yearList = Array.from(years).sort((a,b)=>b-a);
-    ySel.innerHTML = '';
-    yearList.forEach(y => {
-      const o=document.createElement('option'); o.value=String(y); o.textContent=String(y); ySel.appendChild(o);
-    });
-
-    // default mese/anno corrente
-    const now = new Date();
-    mSel.value = String(now.getMonth()+1).padStart(2,'0');
-    ySel.value = String(now.getFullYear());
-
-    dashInitDone = true;
-  }
-
-  function applyDashboardMonth(isAuto) {
-    const mSel = document.getElementById('dashMonth');
-    const ySel = document.getElementById('dashYear');
-    if (!mSel || !ySel) return;
-
-    const month = parseInt(mSel.value,10);
-    const year = parseInt(ySel.value,10);
-
-    const info = document.getElementById('dashMonthInfo');
-    if (info) {
-      const label = (isAuto ? 'Mese corrente' : 'Selezionato') + ': ' + String(month).padStart(2,'0') + '/' + year;
-      info.textContent = label;
-    }
-
-    renderDashboardPies(month, year);
-  }
-
-  function startEndOfMonth(month, year) {
-    const start = new Date(year, month-1, 1);
-    const end = new Date(year, month, 0); // ultimo giorno
-    const s = normalizeDate(start);
-    const e = normalizeDate(end);
-    return { start: s, end: e };
-  }
-
-  function isSimContract(ct) {
-    const tec = String(pick(ct, ['tecnologia','tipo_attivazione','tipo attivazione','tipologia'], '')).toLowerCase();
-    // euristica SIM
-    return /sim|ricaric|mobile|voce|dati|mnp|portabil/.test(tec) && !/fisso|ftth|fibra|adsl|convergenza/.test(tec);
-  }
-  function isFissoContract(ct) {
-    const tec = String(pick(ct, ['tecnologia','tipo_attivazione','tipo attivazione','tipologia'], '')).toLowerCase();
-    return /fisso|ftth|fibra|adsl|convergenza|fwa/.test(tec);
-  }
-
-  function groupCount(items, keyFn) {
-    const m = new Map();
-    items.forEach(it => {
-      const k = String(keyFn(it) || 'Altro').trim() || 'Altro';
-      m.set(k, (m.get(k) || 0) + 1);
-    });
-    // sort desc
-    return Array.from(m.entries()).sort((a,b)=>b[1]-a[1]);
-  }
-
-  function topWithOther(pairs, max) {
-    if (pairs.length <= max) return pairs;
-    const top = pairs.slice(0, max);
-    const other = pairs.slice(max).reduce((s, p)=>s+p[1], 0);
-    top.push(['Altro', other]);
-    return top;
-  }
-
-  function renderPie(canvasId, chartRef, title, pairs) {
-    const el = document.getElementById(canvasId);
-    if (!el) return chartRef;
-    const ctx = el.getContext('2d');
-    if (chartRef) { try { chartRef.destroy(); } catch(e) {} }
-
-    const labels = pairs.map(p=>p[0]);
-    const data = pairs.map(p=>p[1]);
-
-    return new Chart(ctx, {
-      type: 'pie',
-      data: { labels, datasets: [{ data }] },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: { position: 'bottom' },
-          title: { display: false }
-        }
-      }
-    });
-  }
-
-  function renderDashboardPies(month, year) {
-    const { start, end } = startEndOfMonth(month, year);
-
-    // Contratti mese
-    const contrMonth = (contrattiCache||[]).filter(ct => {
-      const d = pick(ct, ['data_contratto','data_attivazione','data'], '');
-      const dn = normalizeDate(d);
-      if (!dn) return false;
-      return dn >= start && dn <= end;
-    });
-
-    const sim = contrMonth.filter(isSimContract);
-    const fisso = contrMonth.filter(isFissoContract);
-
-    const simPairs = topWithOther(groupCount(sim, ct => pick(ct, ['compagnia','operatore'], 'Altro')), 10);
-    const fisPairs = topWithOther(groupCount(fisso, ct => pick(ct, ['compagnia','operatore'], 'Altro')), 10);
-
-    // Device mese
-    const devMonth = (deviceCache||[]).filter(dv => {
-      const d = pick(dv, ['data_vendita','data'], '');
-      const dn = normalizeDate(d);
-      if (!dn) return false;
-      return dn >= start && dn <= end;
-    });
-    const devPairs = topWithOther(groupCount(devMonth, dv => pick(dv, ['modello','brand','marca'], 'Altro')), 10);
-
-    // Riparazioni mese
-    const ripMonth = (riparazioniCache||[]).filter(rp => {
-      const d = pick(rp, ['data_apertura','data'], '');
-      const dn = normalizeDate(d);
-      if (!dn) return false;
-      return dn >= start && dn <= end;
-    });
-    const ripPairs = topWithOther(groupCount(ripMonth, rp => pick(rp, ['stato'], 'Altro')), 10);
-
-    pieSimChart = renderPie('pieSim', pieSimChart, 'SIM', simPairs.length?simPairs:[['Nessun dato',1]]);
-    pieFissoChart = renderPie('pieFisso', pieFissoChart, 'Fisso', fisPairs.length?fisPairs:[['Nessun dato',1]]);
-    pieDeviceChart = renderPie('pieDevice', pieDeviceChart, 'Device', devPairs.length?devPairs:[['Nessun dato',1]]);
-    pieRipChart = renderPie('pieRip', pieRipChart, 'Rip', ripPairs.length?ripPairs:[['Nessun dato',1]]);
-  }
-
-  // =========================
-  //  EXPORT CSV: fix robusto (toast errori)
-  // =========================
-  const _exportCSV_original = (typeof exportCSV === 'function') ? exportCSV : null;
-  if (_exportCSV_original) {
-    exportCSV = function() {
-      try {
-        _exportCSV_original();
-      } catch(e) {
-        console.error(e);
-        showToast('Errore export CSV: ' + (e.message || String(e)), 'error');
-      }
-    }
-  }
-
-  // Debug: se qualcosa rompe la pagina, mostralo
-  window.addEventListener('error', (ev) => {
-    try { showToast('Errore JS: ' + (ev.message || 'vedi console'), 'error'); } catch(_) {}
-  });
-
-
-
-// AUTOLOAD_VOLPEX
-document.addEventListener('DOMContentLoaded', () => {
-  // Avvio automatico caricamento dati
-  setTimeout(() => { try { refreshAll(); } catch(e) { console.error(e); } }, 250);
-});
 </script>
 
 </body>
